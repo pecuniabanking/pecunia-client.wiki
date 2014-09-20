@@ -1,0 +1,26 @@
+=Die Einrichtung von Pecunia=
+
+Bevor man mit Pecunia arbeiten kann, muss zuerst eine Bankkennung angelegt werden. Die Bankkennung ist quasi der Zugang zur Bank. Zu einer Bankkennung gehören dann z.B. die verwalteten Konten. Um eine Bankkennung anzulegen, benötigt man die Bankleitzahl, die Kundennummer, die Benutzerkennung, beim PIN/TAN-Verfahren eine HBCI-URL und die HBCI-Version. Die URL und die HBCI-Version kann Pecunia im Regelfall mit Hilfe der Bankleitzahl ableiten, jedoch nicht immer. Im Zweifel sind diese Informationen bei der Bank zu erfragen.
+
+Hier eine Liste von bekannten Parametern pro Bank bzw. Bankleitzahl:
+
+|Bank|Bankleitzahl|Kundennummer|Benutzerkennung|HBCI-URL(PIN/TAN)|HBCI-Version|Anmerkung|
+|Sparda-Bank BW|60090800|Kontonummer|Kontonummer|https://www.bankingonline.de/hbci/pintan/PinTanServlet|2.2||
+|Postbank|76010085|Kontonummer|Kontonummer|https://hbci.postbank.de/banking/hbci.do|2.2||
+|Ing-Diba|50010517|Kontonummer|Kontonummer|https://fints.ing-diba.de/fints|2.2||
+|Deutsche Bank|10070024|leer oder Benutzerkennung|Filial-, Konto- und Unterkontonummer|https://fints.deutsche-bank.de/|3.0||
+|PSD-Bank Rgsb|75090900|Kunden-ID = Benutzerkennung|Benutzerkennung|https://hbci11.fiducia.de/cgi-bin/hbciservlet|3.0||
+|Südwestbank|60090700|Kunden-ID = Benutzerkennung|Benutzerkennung|https://hbci11.fiducia.de/cgi-bin/hbciservlet|3.0||
+|DKB Bank Berlin|12030000|Benutzerkennung|Benutzerkennung|https://hbci-pintan-by.s-hbci.de/PinTanServlet|2.2||
+|comdirect Bank|20041133|Zugangsnummer|Zugangsnummer|https://hbci.comdirect.de/pintan/HbciPinTanHttpGate|2.2||
+|Nassauische Sparkasse|51050015|Kontonummer|Kontonummer|https://hbci-pintan-he.s-hbci.de/PinTanServlet|2.2||
+|Kreissparkasse Köln|37050299|Webfrontend-Benutzername|Webfrontend-Benutzername|https://hbci-pintan-rl.s-hbci.de/PinTanServlet|2.2||
+|Sparkasse Bayreuth|77350110|Kontonummer|Kontonummer|https://hbci-pintan-by.s-hbci.de/PinTanServlet|2.2||
+|MLP|67230000|Kundennummer|Kundennummer |https://hbci11.fiducia.de/cgi-bin/hbciservlet|3.0||
+|BW-Bank / LBBW|60050101|Kontonummer|Kontonummer |https://hbci.bw-bank.de|2.2|Beim TAN-Generator die Funktion 2 verwenden|
+|GLS Bank|43060967|Kontonummer|Kundennummer ohne letzte zwei Stellen|https://hbci-pintan.gad.de/cgi-bin/hbciservlet|3.0||
+|Sparkasse Köln-Bonn|37050198|Webfrontend-Benutzername|Webfrontend-Benutzername|https://hbci-pintan-rl.s-hbci.de/PinTanServlet|2.2||
+
+Parameter zu den gebräuchlichsten Banken findet man z.B. auch in folgendem Beitrag: http://forum.outbank.de/viewtopic.php?t=9
+
+Über folgende Website können die Parameter ebenfalls abgerufen werden (Link stammt aus der AQBanking-Dokumentation):  http://www.hbci-zka.de/institute/institut_auswahl.htm
