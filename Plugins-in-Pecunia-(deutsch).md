@@ -2,7 +2,7 @@ Plugins dienen in Pecunia dazu, auf Quellen von Zahlungsinformation zuzugreifen,
 
 Implementiert werden Plugins mittels Javascript, wobei jedes Plugin in einer eigenen Datei implementiert sein muss. Die js Dateien müssen im Datenordner von Pecunia, im Unterordner Plugins abgelegt werden. Dieser wird zu Beginn mit Standardplugins gefüllt, falls diese dort nicht existieren. Den Datenordner findet man über die Pecunia Einstellungen -> Speicherort -> Finder... Eine Ordnerhierarchie darüber befindet sich der gesuchte Datenordner, der u.a. auch Plugins und andere Resourcen beinhaltet. Plugins werden beim Start von Pecunia geladen. Für ein Update eines Plugins muss Pecunia deshalb neugestartet werden.
 
-# Grundlegende Fakten
+### Grundlegende Fakten
 
 - Plugins werden über eine spezielle ID identifiziert, die zu einem Konto zugewiesen wird, was über dieses Plugin bedient werden soll.
 - Ein Plugin kann auch von mehreren Konten verwendet werden. Jedoch kann ein Konto immer nur mit einem Plugin verknüpft sein.
@@ -11,7 +11,7 @@ Implementiert werden Plugins mittels Javascript, wobei jedes Plugin in einer eig
 - Es gibt eine Testumgebung, um Plugins einfacher entwickeln zu können, ohne dass dazu Pecunia laufen muss. Mehr dazu in einem eigenen Wiki Dokument.
 - Zwar meldet der JS Parser viele Fehler, doch kann es vorkommen, dass ein Script wegen eines Syntaxfehlers nicht geladen werden kann, Pecunia davon aber nichts mitbekommt. Deshalb muss ein Plugin script mit einer Zeile "true;" beendet werden. Dieser Wert wird nur dann zurückgeliefert, wenn wirklich alles beim Laden in Ordnung war. So kann Pecunia das erfolgreiche Laden in jedem Fall bestimmen.
 
-# Plugin Basics
+### Plugin Basics
 
 Zur Erkennung eines Plugins muss dieses nicht nur im richtigen Ordner sein, sondern muss eine ID der Form: "pecunia.plugin.xxxxx" in einer globalen Variable "name" bereitstellen. Desweiteren ist eine Variable "description" erforderlich, die eine Klartextbeschreibung für das Plugin enthält. Am besten eine sehr kurze Beschreibung des Kontotyps, dass damit realisiert wird und in einer Auswahlbox angezeigt werden kann. Eine Zahl optionaler Variablen können zusätzliche Informationen, wie Lizenz, Homepage und Authorname enthalten. Ein typisches Set sieht so aus:
 
@@ -24,11 +24,11 @@ Zur Erkennung eines Plugins muss dieses nicht nur im richtigen Ordner sein, sond
 
 Webanfragen werden grundsätzlich asynchron behandelt. Navigiert wird durch setzen eines Wertes in "webClient.URL". Pecunia ruft beim erfolgreichen Laden der neuen Seite eine callback Funktion im JS Arbeitskontext auf, die vorher durch Zuweisung an "webClient.callback" gesetzt werden muss. Es bietet sich an in diesem callback eine Art state machine zu implementieren, die die verschiedenen Navigationsschritte behandelt.
 
-# Fehlermeldungen
+### Fehlermeldungen
 
 Im Arbeitskontext sind verschiedene Mittel integriert, die eine Rückmeldung an Pecunia bzw. den Nutzer erlauben. Zum einen ist da die variable "logger" mit seinen Funktionen "logError", "logWarning", "logInfo", "logDebug" und "logVerbose", welche Informationen in das Pecunia Log schreiben. In der Testumgebung werden diese Ausgaben in ein Textfeld zur direkten Begutachtung ausgegeben. Außerdem gibt es noch eine Funktion reportError(), mit deren Hilfe man eine Fehlernachricht für den Nutzer anzeigen lassen kann (alert() oder window.alert() funktionieren nicht). Alle diese Funktionen akzeptieren nur einen String (die Meldung).
 
-# Arbeitsablauf
+### Arbeitsablauf
 
 Derzeit ist der Ablauf im Plugin auf die Abfrage von Kontoumsätzen beschränkt. Dazu muss das Plugin eine Funktion mit dieser Signatur bereitstellen:
 
@@ -67,7 +67,7 @@ Ergebnis map:
 Wichtig hier zwei Dinge: Datumswerte werden als JS Datum übergeben (sowohl beim Aufruf von getStatements, als auch in den Ergebnissen). Geldwerte immer als String übergeben, da eine Umrechnung via doubles Rundungsfehler verursacht. Die Währung ist dabei optional (default is EUR). Wahrheitswerte können entweder direkt oder als Strings übergeben werden.
 
 
-# Korrekte Berechnung von Geldbeträgen
+### Korrekte Berechnung von Geldbeträgen
 
 Um zu verhindern, dass sich Rundungsfehler wegen der immanenten Beschränkung der Datentypen float + double einschleichen erledgt Pecunia die Umrechnung aus den Strings. Dazu werden allerdings Informationen zum Zahlenformat in den Umsätzen benötigt, die das Plugin über eine weitere Variable bereitstellt:
 
@@ -80,7 +80,7 @@ Um zu verhindern, dass sich Rundungsfehler wegen der immanenten Beschränkung de
 
 Für jeden fehlenden Wert wird ein Default angenommen, wie oben beschrieben. Derzeit ist es nicht vorgesehen, dass Zahlen verschiedene Formate haben können. Sollte der Bedarf dazu auftauchen, kann aber das Plugin System recht leicht entsprechend angepasst werden.
 
-# Am Ende
+### Am Ende
 
 Die derzeitige Plugin Implementation befindet sich noch in einem frühen Stadium und mag hier und da noch Probleme haben. Diese sollte am besten im Bug Tracker oder unserer Mailingliste gemeldet werden. Aufgrund der hervorragenden Integration von JS in Obj-C/Swift sind Erweiterungen in Zukunft kein Problem. Die gesamte Implementation ist sehr flexibel. Es wäre auch durchaus möglich komplexe Vorgänge/Berechnungen usw. nach Pecunia auszulagern. Indirekt kann praktisch alles verfügbar gemacht werden.
 
