@@ -1,8 +1,8 @@
-Pecunia sports a test application that allows quick development of plugin scripts for Pecunia without running Pecunia actually. Here's a screenshot of it after running a credit card query:
+Pecunia supports a test application that allows quick development of plugin scripts for Pecunia without running Pecunia actually. Here's a screenshot of it after running a credit card query:
 
 ![](http://www.pecuniabanking.de/images/pecunia-plugin-tester.png)
 
-It provides a testing environment that behaves very much like Pecunia itself (with some mock data that is not importan for plugin development). What you do usually is to specify a plugin you work on and load it into a JS context by using the "Trigger plugin loading" button. To ease this even more the test app listens to changes of the selected file and if you check "Auto load on change" it will auto load the script whenever you save it in your preferred editor.
+It provides a testing environment that behaves very much like Pecunia itself (with some mock data that is not important for plugin development). What you usually do is to specify a plugin you work on and load it into a JS context by using the "Trigger plugin loading" button. To ease this even more, the test app listens to changes of the selected file and if you check "Auto load on change" it will auto load the script whenever you save it in your preferred editor.
 
 Once loaded you will see the 2 mandatory values that must be returned by a plugin (name + description). Now you can enter user name, password and other details to run your query. The account field can take one or more account numbers, separated by comma. All these values are autosaved and loaded, so that you don't have to enter them again and again. If you want them removed from the app settings (e.g. the password/PIN) clear the associated field and run a query (by clicking on "Get Statements").
 
