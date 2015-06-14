@@ -10,10 +10,11 @@ Implementiert werden Plugins mittels Javascript, wobei jedes Plugin in einer eig
 - Der Arbeitskontext selbst enthält kein DOM und kann auch nicht für Webanfragen verwendet werden. Stattdessen wird von Pecunia eine WebView Instanz (names webClient) in den Arbeitskontext injiziert, der für sämtliche Anfragen, Manipulationen usw. Verwendung findet. Dabei steht dem Plugin Programmierer fast die gesamte Funktionalität von WebKit zur Verfügung.
 - Es gibt eine Testumgebung, um Plugins einfacher entwickeln zu können, ohne dass dazu Pecunia laufen muss. Mehr dazu in einem eigenen Wiki Dokument.
 - Zwar meldet der JS Parser viele Fehler, doch kann es vorkommen, dass ein Script wegen eines Syntaxfehlers nicht geladen werden kann, Pecunia davon aber nichts mitbekommt. Deshalb muss ein Plugin script mit einer Zeile "true;" beendet werden. Dieser Wert wird nur dann zurückgeliefert, wenn wirklich alles beim Laden in Ordnung war. So kann Pecunia das erfolgreiche Laden in jedem Fall bestimmen.
+- Auch in der Zeit von IBAN + BIC wird vorerst noch die BLZ für die Plugins verwendet. Zumindest für Banken in DE.
 
 ### Plugin Basics
 
-Zur Erkennung eines Plugins muss dieses nicht nur im richtigen Ordner sein, sondern muss eine ID der Form: "pecunia.plugin.xxxxx" in einer globalen Variable "name" bereitstellen. Desweiteren ist eine Variable "description" erforderlich, die eine Klartextbeschreibung für das Plugin enthält. Am besten eine sehr kurze Beschreibung des Kontotyps, dass damit realisiert wird und in einer Auswahlbox angezeigt werden kann. Eine Zahl optionaler Variablen können zusätzliche Informationen, wie Lizenz, Homepage und Authorname enthalten. Ein typisches Set sieht so aus:
+Zur Erkennung eines Plugins muss dieses nicht nur im richtigen Ordner sein, sondern muss eine ID der Form: `pecunia.plugin.xxxxx` in einer globalen Variable `name` bereitstellen. Desweiteren ist eine Variable `description` erforderlich, die eine Klartextbeschreibung für das Plugin enthält. Am besten eine sehr kurze Beschreibung des Kontotyps, dass damit realisiert wird und in einer Auswahlbox angezeigt werden kann. Eine Zahl optionaler Variablen können zusätzliche Informationen, wie Lizenz, Homepage und Authorname enthalten. Ein typisches Set sieht so aus:
 
     var name = "pecunia.plugin.dkbvisa";
     var author = "Mike Lischke";
@@ -22,11 +23,26 @@ Zur Erkennung eines Plugins muss dieses nicht nur im richtigen Ordner sein, sond
     var license = "CC BY-NC-ND 4.0 - http://creativecommons.org/licenses/by-nc-nd/4.0/deed.de";
     var version = "1.0";
 
-Webanfragen werden grundsätzlich asynchron behandelt. Navigiert wird durch setzen eines Wertes in "webClient.URL". Pecunia ruft beim erfolgreichen Laden der neuen Seite eine callback Funktion im JS Arbeitskontext auf, die vorher durch Zuweisung an "webClient.callback" gesetzt werden muss. Es bietet sich an in diesem callback eine Art state machine zu implementieren, die die verschiedenen Navigationsschritte behandelt.
+Webanfragen werden grundsätzlich asynchron behandelt. Navigiert wird durch setzen eines Wertes in `webClient.URL.` Pecunia ruft beim erfolgreichen Laden der neuen Seite eine callback Funktion im JS Arbeitskontext auf, die vorher durch Zuweisung an `webClient.callback` gesetzt werden muss. Es bietet sich an in diesem callback eine Art state machine zu implementieren, die die verschiedenen Navigationsschritte behandelt.
+
+### Automatische Bestimmung
+
+Das Plugin System integriert eine einfache Funktion, um für ein gegebenes Konto (Nummer + BLZ) ein geeignetes Plugin zu finden, sodass der Nutzer oft keine manuelle Zuordnung machen muss. Dazu muss ein Plugin die Funktion `canHandle` implementieren, die true oder false zurückgibt, je nachdem, ob das Plugin das angegebene Konto unterstützt. Das erste Plugin was true zurückgibt "gewinnt". Beispiel:
+
+    function canHandle(account, bankCode) {
+        if (bankCode != "12030000")
+            return false;
+
+        // Credit cards are the only accounts with 16 digits.
+        if (account.length != 16)
+            return false;
+
+        return true;
+    }
 
 ### Fehlermeldungen
 
-Im Arbeitskontext sind verschiedene Mittel integriert, die eine Rückmeldung an Pecunia bzw. den Nutzer erlauben. Zum einen ist da die variable "logger" mit seinen Funktionen "logError", "logWarning", "logInfo", "logDebug" und "logVerbose", welche Informationen in das Pecunia Log schreiben. In der Testumgebung werden diese Ausgaben in ein Textfeld zur direkten Begutachtung ausgegeben. Außerdem gibt es noch eine Funktion reportError(), mit deren Hilfe man eine Fehlernachricht für den Nutzer anzeigen lassen kann (alert() oder window.alert() funktionieren nicht). Alle diese Funktionen akzeptieren nur einen String (die Meldung).
+Im Arbeitskontext sind verschiedene Mittel integriert, die eine Rückmeldung an Pecunia bzw. den Nutzer erlauben. Zum einen ist da die variable `logger` mit seinen Funktionen `logError`, `logWarning`, `logInfo`, `logDebug` und `logVerbose`, welche Informationen in das Pecunia Log schreiben. In der Testumgebung werden diese Ausgaben in ein Textfeld zur direkten Begutachtung ausgegeben. Außerdem gibt es noch eine Funktion `reportError`, mit deren Hilfe man eine Fehlernachricht für den Nutzer anzeigen lassen kann (`alert()` oder `window.alert()` funktionieren nicht). Alle diese Funktionen akzeptieren nur einen String (die Meldung).
 
 ### Arbeitsablauf
 
@@ -36,9 +52,9 @@ Derzeit ist der Ablauf im Plugin auf die Abfrage von Kontoumsätzen beschränkt.
 	    ...
     }
 
-Die Parameter sind in dieser Reihenfolge: die Nutzer ID zur Anmeldung, die BLZ, das Passwort, Start- und Endedatum, sowie ein array mit Kontonummern (oder Kreditkartennummern, wenn es sich um Kreditkartenkonten handelt). Der Rückgabecode muss "true" sein (bool, nicht string), wenn der Prozess erfolgreich gestartet wurde. Anhand des arrays "numbers" erkennt man, dass Pecunia Abfragen für mehrere Konten, die alle vom gleichen Plugin bedient werden zusammenfasst. Dadurch lässt sich oft viel Zeit sparen, da nicht jedesmal ein voller Loginprozess nötig wird.
+Die Parameter sind in dieser Reihenfolge: die Nutzer ID zur Anmeldung, die BLZ, das Passwort, Start- und Endedatum, sowie ein array mit Kontonummern (oder Kreditkartennummern, wenn es sich um Kreditkartenkonten handelt). Der Rückgabecode muss `true` sein, wenn der Prozess erfolgreich gestartet wurde. Anhand des arrays `numbers` erkennt man, dass Pecunia Abfragen für mehrere Konten, die alle vom gleichen Plugin bedient werden zusammenfasst. Dadurch lässt sich oft viel Zeit sparen, da nicht jedesmal ein voller Loginprozess nötig wird.
 
-Nachdem das Plugin alle Daten gesammelt hat müssen diese in ein binäres JSON Format gebracht und an die Funktion "webClient.resultsArrived" gesendet werden. Die textuelle Entsprechung der Ergebnisse sieht wie folgt aus:
+Nachdem das Plugin alle Daten gesammelt hat müssen diese in ein binäres JSON Format gebracht und an die Funktion `webClient.resultsArrived`"gesendet werden. Die textuelle Entsprechung der Ergebnisse sieht wie folgt aus:
 
     [ { Ergebnisse erstes Konto }, { Ergebnisse zweites Konto }, ... ]
 
@@ -66,10 +82,9 @@ Ergebnis map:
 
 Wichtig hier zwei Dinge: Datumswerte werden als JS Datum übergeben (sowohl beim Aufruf von getStatements, als auch in den Ergebnissen). Geldwerte immer als String übergeben, da eine Umrechnung via doubles Rundungsfehler verursacht. Die Währung ist dabei optional (default is EUR).
 
-
 ### Korrekte Berechnung von Geldbeträgen
 
-Um zu verhindern, dass sich Rundungsfehler wegen der immanenten Beschränkung der Datentypen float + double einschleichen erledgt Pecunia die Umrechnung aus den Strings. Dazu werden allerdings Informationen zum Zahlenformat in den Umsätzen benötigt, die das Plugin über eine weitere Variable bereitstellt:
+Um zu verhindern, dass sich Rundungsfehler wegen der immanenten Beschränkung der Datentypen float + double einschleichen, erledgt Pecunia die Umrechnung aus den Strings. Dazu werden allerdings Informationen zum Zahlenformat in den Umsätzen benötigt, die das Plugin über eine weitere Variable bereitstellt:
 
     var numberInfo = {
         "decimalSeparator": ",",    // Default is .
