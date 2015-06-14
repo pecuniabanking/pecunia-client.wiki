@@ -65,7 +65,7 @@ Statement:
 	    "originalValue" = ditto like "value" (for values that came from different currencies)
     }
 
-Two things are important here: date values are passed around as JS dates (for calls to getStatements as well as in the results). Money values must be passed as strings always, as converting to in JS to a double or float will cause rounding errors. The currency in the value is option (default is EUR). Boolean valus can be passed around as literals or strings.
+Two things are important here: date values are passed around as JS dates (for calls to getStatements as well as in the results). Money values must be passed as strings always, as converting to in JS to a double or float will cause rounding errors. The currency in the value is option (default is EUR).
 
 ### Correct conversion of money values
 
