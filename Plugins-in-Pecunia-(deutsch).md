@@ -27,7 +27,7 @@ Webanfragen werden grundsätzlich asynchron behandelt. Navigiert wird durch setz
 
 ### Automatische Bestimmung
 
-Das Plugin System integriert eine einfache Funktion, um für ein gegebenes Konto (Nummer + BLZ) ein geeignetes Plugin zu finden, sodass der Nutzer oft keine manuelle Zuordnung machen muss. Dazu muss ein Plugin die Funktion `canHandle` implementieren, die true oder false zurückgibt, je nachdem, ob das Plugin das angegebene Konto unterstützt. Das erste Plugin was true zurückgibt "gewinnt". Beispiel:
+Das Plugin System integriert eine einfache Funktion, um für ein gegebenes Konto (Nummer + BLZ) ein geeignetes Plugin zu finden, sodass der Nutzer oft keine manuelle Zuordnung machen muss. Dazu muss ein Plugin die Funktion `canHandle` implementieren, die `true` oder `false` zurückgibt, je nachdem, ob das Plugin das angegebene Konto unterstützt. Das erste Plugin was true zurückgibt "gewinnt". Beispiel:
 
     function canHandle(account, bankCode) {
         if (bankCode != "12030000")
