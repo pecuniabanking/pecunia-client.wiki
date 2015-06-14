@@ -10,6 +10,7 @@ Plugins are implemented using Javascript, where each plugin has to reside in its
 - The work context itself does not contain a DOM and cannot be used to navigate to webpages. Instead Pecunia provides access to an instance of a WebView (named `webClient`) which is used for all queries, manipulations etc. With this programmers have the full power of WebKit in their hands.
 - A test application has been created to ease plugin development, without having to run Pecunia actually. More about that in an own wiki document.
 - Even though the parser reports many errors it can still happen that a script cannot be loaded because of syntax errors, but Pecunia doesn't get notified about them. For this reason plugin scripts must end with a single line `true;`. This becomes the return value for the entire script and is only returned if the script could truly be parsed. Hence it's a good means for Pecunia to determine if the script has been loaded successfully.
+- Even with the raise of IBAN + BIC, the plugins usually still use the old bank codes. At least for banks in Germany.
 
 ### Plugin Basics
 
@@ -24,7 +25,22 @@ To recognize and register a plugin it has not only to be in the Plugins folder b
 
 Essentially web queries are handled asynchronously. You can navigate to a new webaddress by setting a new value in the `webClient.URL` member. If the call is successful Pecunia calls a callback function that must be defined in the plugin script and which has been assigned to the `webClient.callback` member. This callback takes a single bool parameter which can be used by the test environment to tell the script to run only a single step of its state machine (if there's one at all). Because of the asynch nature of the navigation it is recommended to implement a state machine like approach to handle the different navigation steps in the process.
 
-### Error messages
+### Auto Detection
+
+The Plugin system includes a simple function to find an appropriate plugin for a given account + bank code combination. That way the user often doesn't have to manually assign a plugin. For this feature to work a plugin has to provide a function `canHandle` which returns `true` or `false` depending on whether it can handle the account or not. The first plugin returning `true` here "wins". Example:
+
+    function canHandle(account, bankCode) {
+        if (bankCode != "12030000")
+            return false;
+
+        // Credit cards are the only accounts with 16 digits.
+        if (account.length != 16)
+            return false;
+
+        return true;
+    }
+
+### Error Messages
 
 Different ways of reporting special situations are integrated in the work context, which allow send messages to Pecunia and/or the user. One is the `logger` variable with its functions `logError`, `logWarning`, `logInfo`, `logDebug` and `logVerbose`. These functions write the message into the Pecunia log. In the test environment these messages are shown in a text control instead for instant validation. Additionally there's the function `reportError`, which allows to show a dialog with a message to the user (e.g. if the login process failed, because of a wrong PIN). The usual JS functions `alert()` and `window.alert()` don't work. All error/log functions take a single string as parameter (the message).
 
