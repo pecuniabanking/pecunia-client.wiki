@@ -36,7 +36,7 @@ Derzeit ist der Ablauf im Plugin auf die Abfrage von Kontoumsätzen beschränkt.
 	    ...
     }
 
-Die Parameter sind in dieser Reihenfolge: die Nutzer ID zur Anmeldung, die BLZ, das Passwort, Start- und Endedatum, sowie ein array mit Kontonummern (oder Kreditkartennummern, wenn es sich um Kreditkartenkonten handelt). Der Rückgabecode muss "true" sein, wenn der Prozess erfolgreich gestartet wurde. Anhand des arrays "numbers" erkennt man, dass Pecunia Abfragen für mehrere Konten, die alle vom gleichen Plugin bedient werden zusammenfasst. Dadurch lässt sich oft viel Zeit sparen, da nicht jedesmal ein voller Loginprozess nötig wird.
+Die Parameter sind in dieser Reihenfolge: die Nutzer ID zur Anmeldung, die BLZ, das Passwort, Start- und Endedatum, sowie ein array mit Kontonummern (oder Kreditkartennummern, wenn es sich um Kreditkartenkonten handelt). Der Rückgabecode muss "true" sein (bool, nicht string), wenn der Prozess erfolgreich gestartet wurde. Anhand des arrays "numbers" erkennt man, dass Pecunia Abfragen für mehrere Konten, die alle vom gleichen Plugin bedient werden zusammenfasst. Dadurch lässt sich oft viel Zeit sparen, da nicht jedesmal ein voller Loginprozess nötig wird.
 
 Nachdem das Plugin alle Daten gesammelt hat müssen diese in ein binäres JSON Format gebracht und an die Funktion "webClient.resultsArrived" gesendet werden. Die textuelle Entsprechung der Ergebnisse sieht wie folgt aus:
 
@@ -64,7 +64,7 @@ Ergebnis map:
 	    "originalValue" = dito wie "value" (für Umsätze die von anderen Währungen stammen)
     }
 
-Wichtig hier zwei Dinge: Datumswerte werden als JS Datum übergeben (sowohl beim Aufruf von getStatements, als auch in den Ergebnissen). Geldwerte immer als String übergeben, da eine Umrechnung via doubles Rundungsfehler verursacht. Die Währung ist dabei optional (default is EUR). Wahrheitswerte können entweder direkt oder als Strings übergeben werden.
+Wichtig hier zwei Dinge: Datumswerte werden als JS Datum übergeben (sowohl beim Aufruf von getStatements, als auch in den Ergebnissen). Geldwerte immer als String übergeben, da eine Umrechnung via doubles Rundungsfehler verursacht. Die Währung ist dabei optional (default is EUR).
 
 
 ### Korrekte Berechnung von Geldbeträgen
