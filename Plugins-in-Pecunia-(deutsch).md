@@ -84,16 +84,7 @@ Wichtig hier zwei Dinge: Datumswerte werden als JS Datum übergeben (sowohl beim
 
 ### Korrekte Berechnung von Geldbeträgen
 
-Um zu verhindern, dass sich Rundungsfehler wegen der immanenten Beschränkung der Datentypen float + double einschleichen, erledgt Pecunia die Umrechnung aus den Strings. Dazu werden allerdings Informationen zum Zahlenformat in den Umsätzen benötigt, die das Plugin über eine weitere Variable bereitstellt:
-
-    var numberInfo = {
-        "decimalSeparator": ",",    // Default is .
-        "groupSeparator": ".",      // Default is ,
-        "groupingSize": 3,          // Number of digits in a group. Default is 3.
-        "maximumFractionalDigit": 2 // Default is 2.
-    };
-
-Für jeden fehlenden Wert wird ein Default angenommen, wie oben beschrieben. Derzeit ist es nicht vorgesehen, dass Zahlen verschiedene Formate haben können. Sollte der Bedarf dazu auftauchen, kann aber das Plugin System recht leicht entsprechend angepasst werden.
+Um zu verhindern, dass sich Rundungsfehler wegen der immanenten Beschränkung der Datentypen float + double einschleichen, erledgt Pecunia die Umrechnung aus den Strings. Dabei kann Pecunia nur mit Komma und Punkt als Dezimal- bzw. Gruppenseparator arbeiten. Da Zahlen selbst in einem Datensatz unterschiedlich sein können (mal Punkt als Dezimalseparator, mal das Komma) versucht das Pluginsystem über einen heuristischen Ansatz das korrekte Format zu erkennen. Es wird angenommen, dass Nachkommastellen immer höchstens zweistellig sind, was in den allermeisten Fällen so sein dürfte. Weiterhin wird angenommen, dass Zahlengruppen immer 3 Ziffern beinhalten, außer der linken äußersten (z.B. 1.234,56). Damit ist es möglich zu bestimmen, was für den Dezimal- und was für den Gruppenseparator verwendet wurde (wenn überhaupt). Das bedeutet von seiten der Plugins ist keine weitere Behandlung von Geldbeträgen notwendig.
 
 ### Am Ende
 
