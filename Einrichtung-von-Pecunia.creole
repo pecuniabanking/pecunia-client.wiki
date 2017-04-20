@@ -17,7 +17,7 @@ Hier eine Liste von bekannten Parametern pro Bank bzw. Bankleitzahl:
 |Kreissparkasse Köln|37050299|Webfrontend-Benutzername|Webfrontend-Benutzername|https://hbci-pintan-rl.s-hbci.de/PinTanServlet|2.2||
 |Sparkasse Bayreuth|77350110|Kontonummer|Kontonummer|https://hbci-pintan-by.s-hbci.de/PinTanServlet|2.2||
 |MLP|67230000|Kundennummer|Kundennummer |https://hbci11.fiducia.de/cgi-bin/hbciservlet|3.0||
-|BW-Bank / LBBW|60050101|Kontonummer|Kontonummer |https://hbci.bw-bank.de|2.2|Beim TAN-Generator die Funktion 2 verwenden|
+|BW-Bank / LBBW|60050101|Kontonummer|Kontonummer |bis 4/2017: https://hbci.bw-bank.de ab 4/2017: https://banking-li4.s-fints-pt-li.de/fints30|bis 4/2017: 2.2 ab 4/2017: 3.0|Beim TAN-Generator die Funktion 2 verwenden|
 |GLS Bank|43060967|Kontonummer|Kundennummer ohne letzte zwei Stellen|https://hbci-pintan.gad.de/cgi-bin/hbciservlet|3.0||
 |Sparkasse Köln-Bonn|37050198|Webfrontend-Benutzername|Webfrontend-Benutzername|https://hbci-pintan-rl.s-hbci.de/PinTanServlet|2.2||
 
